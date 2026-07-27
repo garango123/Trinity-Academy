@@ -1,3 +1,7 @@
+// Career Room JavaScript
+
+const data = {
+
 const data = {
   cs: {
     title: "Computer Science Room",
