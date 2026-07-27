@@ -1,0 +1,118 @@
+const data = {
+  cs: {
+    title: "Computer Science Room",
+    resources: [
+      "Introduction to Programming PDF",
+      "Data Structures Notes",
+      "Web Development Guide",
+      "Algorithms Handbook"
+    ],
+    links: [
+      "https://www.freecodecamp.org",
+      "https://www.w3schools.com",
+      "https://www.geeksforgeeks.org",
+      "https://developer.mozilla.org"
+    ]
+  },
+
+  business: {
+    title: "Business Administration Room",
+    resources: [
+      "Principles of Management",
+      "Marketing Basics",
+      "Entrepreneurship Guide",
+      "Business Analytics Notes"
+    ],
+    links: [
+      "https://www.coursera.org",
+      "https://www.edx.org",
+      "https://www.investopedia.com",
+      "https://hbr.org"
+    ]
+  },
+
+  health: {
+    title: "Health Science Room",
+    resources: [
+      "Human Anatomy Notes",
+      "Basic Nursing Guide",
+      "Public Health Book",
+      "Clinical Practice Handbook"
+    ],
+    links: [
+      "https://www.khanacademy.org/science/health-and-medicine",
+      "https://www.who.int",
+      "https://www.cdc.gov",
+      "https://medlineplus.gov"
+    ]
+  }
+};
+
+let bookmarks = [];
+
+function openRoom(dept) {
+  hideAll();
+
+  document.getElementById("room").classList.remove("hidden");
+  document.getElementById("roomTitle").innerText = data[dept].title;
+
+  const resList = document.getElementById("resources");
+  resList.innerHTML = "";
+
+  data[dept].resources.forEach(item => {
+    const li = document.createElement("li");
+    li.innerText = item;
+    li.onclick = () => addBookmark(item);
+    resList.appendChild(li);
+  });
+
+  const linkList = document.getElementById("links");
+  linkList.innerHTML = "";
+
+  data[dept].links.forEach(link => {
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+
+    a.href = link;
+    a.innerText = link;
+    a.target = "_blank";
+
+    li.appendChild(a);
+    linkList.appendChild(li);
+  });
+}
+
+function showSection(section) {
+  hideAll();
+  document.getElementById(section).classList.remove("hidden");
+}
+
+function goHome() {
+  showSection("home");
+}
+
+function hideAll() {
+  document.querySelectorAll(".container > div").forEach(div => {
+    div.classList.add("hidden");
+  });
+}
+
+function addBookmark(item) {
+  if (!bookmarks.includes(item)) {
+    bookmarks.push(item);
+  }
+  updateBookmarks();
+}
+
+function updateBookmarks() {
+  const list = document.getElementById("bookmarkList");
+  list.innerHTML = "";
+
+  bookmarks.forEach(item => {
+    const li = document.createElement("li");
+    li.innerText = item;
+    list.appendChild(li);
+  });
+}
+
+showSection("home");
