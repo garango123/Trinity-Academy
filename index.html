@@ -1,79 +1,172 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Career Room</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Career Room</title>
+<style>
+body { font-family: Arial; margin: 0; background: #f4f6f9; }
+header { background: #2c3e50; color: white; padding: 15px; text-align: center; }
+nav { display: flex; justify-content: space-around; background: #34495e; color: white; padding: 10px; }
+nav div { cursor: pointer; }
+.container { padding: 20px; }
+.rooms { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px,1fr)); gap: 20px; }
+.card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); cursor: pointer; }
+.card:hover { background: #ecf0f1; }
+.hidden { display: none; }
+.back { margin-bottom: 10px; cursor: pointer; color: blue; }
+ul { line-height: 1.8; }
+.section { margin-top: 20px; }
+</style>
 </head>
-<body>
-
-
-<header>
-  <h1>Career Room</h1>
-  <p>Where Future Professionals Are Built</p>
-</header>
-
-<nav>
-  <div onclick="showSection('home')">🏠 Home</div>
-  <div onclick="showSection('account')">👤 Account</div>
-  <div onclick="showSection('bookmarks')">🔖 Bookmarks</div>
-  <div onclick="showSection('books')">📚 Books</div>
-</nav>
-
-<div class="container">
-
-  <div id="home">
-    <h2>Select Your Department</h2>
-    <div class="rooms">
-      <div class="card" onclick="openRoom('cs')">💻 Computer Science</div>
-      <div class="card" onclick="openRoom('business')">📊 Business Administration</div>
-      <div class="card" onclick="openRoom('health')">🏥 Health Science</div>
-    </div>
-  </div>
-
-  <div id="room" class="hidden">
-    <div class="back" onclick="goHome()">⬅ Back</div>
-    <h2 id="roomTitle"></h2>
-
-    <div class="section">
-      <h3>📚 Resources</h3>
-      <ul id="resources"></ul>
-    </div>
-
-    <div class="section">
-      <h3>🔗 Practice Links</h3>
-      <ul id="links"></ul>
-    </div>
-
-    <div class="section">
-      <h3>📝 Nested Learning</h3>
-      <ul>
-        <li>Practice Exercises</li>
-        <li>Quizzes</li>
-        <li>Assignments</li>
-        <li>Projects</li>
-      </ul>
-    </div>
-  </div>
-
-  <div id="account" class="hidden">
-    <h2>👤 User Account</h2>
-    <p>Name: Student</p>
-    <p>Email: example@email.com</p>
-  </div>
-
-  <div id="bookmarks" class="hidden">
-    <h2>🔖 Bookmarked Resources</h2>
-    <ul id="bookmarkList"></ul>
-  </div>
-
-  <div id="books" class="hidden">
-    <h2>📚 Books Library</h2>
-    <ul>
-      <li>Computer Science Handbook</li>
-      <li>Business Strategy Guide</li>
-      <li>Health Science Fundamentals</li>
-    </ul>
-  </div>
-
+<body><header>
+<h1>Career Room</h1>
+<p>Where Future Professionals Are Built</p>
+</header><nav>
+<div onclick="showSection('home')">🏠 Home</div>
+<div onclick="showSection('account')">👤 Account</div>
+<div onclick="showSection('bookmarks')">🔖 Bookmarks</div>
+<div onclick="showSection('books')">📚 Books</div>
+</nav><div class="container"><!-- HOME --><div id="home">
+<h2>Select Your Department</h2>
+<div class="rooms">
+<div class="card" onclick="openRoom('cs')">💻 Computer Science</div>
+<div class="card" onclick="openRoom('business')">📊 Business Administration</div>
+<div class="card" onclick="openRoom('health')">🏥 Health Science</div>
 </div>
+</div><!-- ROOM --><div id="room" class="hidden">
+<div class="back" onclick="goHome()">⬅ Back</div>
+<h2 id="roomTitle"></h2><div class="section">
+<h3>📚 Resources</h3>
+<ul id="resources"></ul>
+</div><div class="section">
+<h3>🔗 Practice Links</h3>
+<ul id="links"></ul>
+</div><div class="section">
+<h3>📝 Nested Learning</h3>
+<ul>
+<li>Practice Exercises</li>
+<li>Quizzes</li>
+<li>Assignments</li>
+<li>Projects</li>
+</ul>
+</div></div><!-- ACCOUNT --><div id="account" class="hidden">
+<h2>👤 User Account</h2>
+<p>Name: Student</p>
+<p>Email: example@email.com</p>
+</div><!-- BOOKMARKS --><div id="bookmarks" class="hidden">
+<h2>🔖 Bookmarked Resources</h2>
+<ul id="bookmarkList"></ul>
+</div><!-- BOOKS --><div id="books" class="hidden">
+<h2>📚 Books Library</h2>
+<ul>
+<li>Computer Science Handbook</li>
+<li>Business Strategy Guide</li>
+<li>Health Science Fundamentals</li>
+</ul>
+</div></div><script>
+const data = {
+cs: {
+ title: "Computer Science Room",
+ resources: [
+ "Introduction to Programming PDF",
+ "Data Structures Notes",
+ "Web Development Guide",
+ "Algorithms Handbook"
+ ],
+ links: [
+ "https://www.freecodecamp.org",
+ "https://www.w3schools.com",
+ "https://www.geeksforgeeks.org",
+ "https://developer.mozilla.org"
+ ]
+},
+business: {
+ title: "Business Administration Room",
+ resources: [
+ "Principles of Management",
+ "Marketing Basics",
+ "Entrepreneurship Guide",
+ "Business Analytics Notes"
+ ],
+ links: [
+ "https://www.coursera.org",
+ "https://www.edx.org",
+ "https://www.investopedia.com",
+ "https://hbr.org"
+ ]
+},
+health: {
+ title: "Health Science Room",
+ resources: [
+ "Human Anatomy Notes",
+ "Basic Nursing Guide",
+ "Public Health Book",
+ "Clinical Practice Handbook"
+ ],
+ links: [
+ "https://www.khanacademy.org/science/health-and-medicine",
+ "https://www.who.int",
+ "https://www.cdc.gov",
+ "https://medlineplus.gov"
+ ]
+}
+};
+
+function openRoom(dept) {
+ hideAll();
+ document.getElementById('room').classList.remove('hidden');
+ document.getElementById('roomTitle').innerText = data[dept].title;
+
+ const resList = document.getElementById('resources');
+ resList.innerHTML = "";
+ data[dept].resources.forEach(item => {
+   const li = document.createElement('li');
+   li.innerText = item;
+   li.onclick = () => addBookmark(item);
+   resList.appendChild(li);
+ });
+
+ const linkList = document.getElementById('links');
+ linkList.innerHTML = "";
+ data[dept].links.forEach(link => {
+   const li = document.createElement('li');
+   const a = document.createElement('a');
+   a.href = link;
+   a.innerText = link;
+   a.target = "_blank";
+   li.appendChild(a);
+   linkList.appendChild(li);
+ });
+}
+
+function goHome() {
+ showSection('home');
+}
+
+function showSection(section) {
+ hideAll();
+ document.getElementById(section).classList.remove('hidden');
+}
+
+function hideAll() {
+ document.querySelectorAll('.container > div').forEach(div => div.classList.add('hidden'));
+}
+
+let bookmarks = [];
+
+function addBookmark(item) {
+ bookmarks.push(item);
+ updateBookmarks();
+}
+
+function updateBookmarks() {
+ const list = document.getElementById('bookmarkList');
+ list.innerHTML = "";
+ bookmarks.forEach(b => {
+   const li = document.createElement('li');
+   li.innerText = b;
+   list.appendChild(li);
+ });
+}
+</script></body>
+  </html>
