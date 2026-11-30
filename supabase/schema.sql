@@ -82,7 +82,7 @@ create trigger trinity_auth_user_created after insert on auth.users for each row
 -- Prevent users from promoting themselves. Admins may assign roles.
 create or replace function public.protect_trinity_role()
 returns trigger language plpgsql security definer set search_path=public
-as $ begin if new.role is distinct from old.role and auth.uid() is not null and not public.is_trinity_admin() then raise exception 'Only the CEO/Admin can change account roles'; end if; return new; end; $;
+as $$ begin if new.role is distinct from old.role and auth.uid() is not null and not public.is_trinity_admin() then raise exception 'Only the CEO/Admin can change account roles'; end if; return new; end; $$;
 drop trigger if exists trinity_role_guard on public.profiles;
 create trigger trinity_role_guard before update on public.profiles for each row execute procedure public.protect_trinity_role();
 alter table public.admin_users enable row level security;
