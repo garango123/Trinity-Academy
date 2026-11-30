@@ -1,172 +1,44 @@
-<!DOCTYPE html><html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Career Room</title>
-<style>
-body { font-family: Arial; margin: 0; background: #f4f6f9; }
-header { background: #2c3e50; color: white; padding: 15px; text-align: center; }
-nav { display: flex; justify-content: space-around; background: #34495e; color: white; padding: 10px; }
-nav div { cursor: pointer; }
-.container { padding: 20px; }
-.rooms { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px,1fr)); gap: 20px; }
-.card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); cursor: pointer; }
-.card:hover { background: #ecf0f1; }
-.hidden { display: none; }
-.back { margin-bottom: 10px; cursor: pointer; color: blue; }
-ul { line-height: 1.8; }
-.section { margin-top: 20px; }
-</style>
-</head>
-<body><header>
-<h1>Career Room</h1>
-<p>Where Future Professionals Are Built</p>
-</header><nav>
-<div onclick="showSection('home')">🏠 Home</div>
-<div onclick="showSection('account')">👤 Account</div>
-<div onclick="showSection('bookmarks')">🔖 Bookmarks</div>
-<div onclick="showSection('books')">📚 Books</div>
-</nav><div class="container"><!-- HOME --><div id="home">
-<h2>Select Your Department</h2>
-<div class="rooms">
-<div class="card" onclick="openRoom('cs')">💻 Computer Science</div>
-<div class="card" onclick="openRoom('business')">📊 Business Administration</div>
-<div class="card" onclick="openRoom('health')">🏥 Health Science</div>
-</div>
-</div><!-- ROOM --><div id="room" class="hidden">
-<div class="back" onclick="goHome()">⬅ Back</div>
-<h2 id="roomTitle"></h2><div class="section">
-<h3>📚 Resources</h3>
-<ul id="resources"></ul>
-</div><div class="section">
-<h3>🔗 Practice Links</h3>
-<ul id="links"></ul>
-</div><div class="section">
-<h3>📝 Nested Learning</h3>
-<ul>
-<li>Practice Exercises</li>
-<li>Quizzes</li>
-<li>Assignments</li>
-<li>Projects</li>
-</ul>
-</div></div><!-- ACCOUNT --><div id="account" class="hidden">
-<h2>👤 User Account</h2>
-<p>Name: Student</p>
-<p>Email: example@email.com</p>
-</div><!-- BOOKMARKS --><div id="bookmarks" class="hidden">
-<h2>🔖 Bookmarked Resources</h2>
-<ul id="bookmarkList"></ul>
-</div><!-- BOOKS --><div id="books" class="hidden">
-<h2>📚 Books Library</h2>
-<ul>
-<li>Computer Science Handbook</li>
-<li>Business Strategy Guide</li>
-<li>Health Science Fundamentals</li>
-</ul>
-</div></div><script>
-const data = {
-cs: {
- title: "Computer Science Room",
- resources: [
- "Introduction to Programming PDF",
- "Data Structures Notes",
- "Web Development Guide",
- "Algorithms Handbook"
- ],
- links: [
- "https://www.freecodecamp.org",
- "https://www.w3schools.com",
- "https://www.geeksforgeeks.org",
- "https://developer.mozilla.org"
- ]
-},
-business: {
- title: "Business Administration Room",
- resources: [
- "Principles of Management",
- "Marketing Basics",
- "Entrepreneurship Guide",
- "Business Analytics Notes"
- ],
- links: [
- "https://www.coursera.org",
- "https://www.edx.org",
- "https://www.investopedia.com",
- "https://hbr.org"
- ]
-},
-health: {
- title: "Health Science Room",
- resources: [
- "Human Anatomy Notes",
- "Basic Nursing Guide",
- "Public Health Book",
- "Clinical Practice Handbook"
- ],
- links: [
- "https://www.khanacademy.org/science/health-and-medicine",
- "https://www.who.int",
- "https://www.cdc.gov",
- "https://medlineplus.gov"
- ]
-}
-};
-
-function openRoom(dept) {
- hideAll();
- document.getElementById('room').classList.remove('hidden');
- document.getElementById('roomTitle').innerText = data[dept].title;
-
- const resList = document.getElementById('resources');
- resList.innerHTML = "";
- data[dept].resources.forEach(item => {
-   const li = document.createElement('li');
-   li.innerText = item;
-   li.onclick = () => addBookmark(item);
-   resList.appendChild(li);
- });
-
- const linkList = document.getElementById('links');
- linkList.innerHTML = "";
- data[dept].links.forEach(link => {
-   const li = document.createElement('li');
-   const a = document.createElement('a');
-   a.href = link;
-   a.innerText = link;
-   a.target = "_blank";
-   li.appendChild(a);
-   linkList.appendChild(li);
- });
-}
-
-function goHome() {
- showSection('home');
-}
-
-function showSection(section) {
- hideAll();
- document.getElementById(section).classList.remove('hidden');
-}
-
-function hideAll() {
- document.querySelectorAll('.container > div').forEach(div => div.classList.add('hidden'));
-}
-
-let bookmarks = [];
-
-function addBookmark(item) {
- bookmarks.push(item);
- updateBookmarks();
-}
-
-function updateBookmarks() {
- const list = document.getElementById('bookmarkList');
- list.innerHTML = "";
- bookmarks.forEach(b => {
-   const li = document.createElement('li');
-   li.innerText = b;
-   list.appendChild(li);
- });
-}
-</script></body>
-  </html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Free original lessons and practice for computing, business and health sciences."><title>Trinity Academy | Learn. Practise. Grow.</title><style>
+:root{--navy:#10243a;--blue:#1769aa;--gold:#f3b63f;--ink:#172536;--muted:#637386;--bg:#f4f7fb;--line:#e2e9f1}*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,Arial;color:var(--ink);background:var(--bg)}header{background:linear-gradient(120deg,#10243a,#1769aa);color:white;padding:25px max(20px,calc((100% - 1150px)/2)) 38px}.brand{font-size:1.3rem;font-weight:800}.brand span{color:var(--gold)}header h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;margin:35px 0 12px;max-width:750px}header p{max-width:700px;color:#e2edf8}.nav{background:white;position:sticky;top:0;border-bottom:1px solid var(--line);z-index:3}.navin,.wrap{max-width:1150px;margin:auto;padding:12px 18px}.navin{display:flex;gap:8px;flex-wrap:wrap}.wrap{padding-top:28px}button,.btn{border:0;border-radius:9px;padding:10px 15px;background:var(--blue);color:white;font-weight:650;cursor:pointer;text-decoration:none}.secondary{background:#eaf1f8;color:var(--navy)}.danger{background:#b83232}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:15px}.card,.panel,.stat{background:white;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 5px 20px #17253608}.card{cursor:pointer;transition:.18s}.card:hover{transform:translateY(-3px);border-color:#9fc4e4}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}.stat strong{display:block;font-size:1.5rem;color:var(--blue)}h2{margin:0 0 12px}.muted,small{color:var(--muted)}.search,.field{width:100%;padding:12px;border:1px solid #cbd7e4;border-radius:9px;font:inherit;margin:8px 0 14px}.tag{display:inline-block;background:#eaf3fb;color:#15588e;padding:3px 9px;border-radius:20px;font-size:.78rem;font-weight:700}.hidden{display:none!important}.lesson{max-width:850px}.lessoncontent{white-space:pre-wrap;line-height:1.8}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.notice{background:#fff8e5;border:1px solid #f1d58e;padding:12px;border-radius:9px;margin-top:15px}.resource{padding:12px;border:1px solid var(--line);border-radius:9px;margin:8px 0}a{color:var(--blue)}footer{text-align:center;background:var(--navy);color:#dce8f5;padding:28px;margin-top:50px}@media(max-width:600px){header{padding:20px}header h1{margin-top:25px}}
+</style></head><body><header><div class="brand">✦ TRINITY <span>ACADEMY</span></div><h1>Learn a skill. Build your future.</h1><p>Free, practical learning guides created for students. Study at your own pace, practise with examples, and track your progress — without depending on restricted third-party course sites.</p><a class="btn" href="#courses">Explore courses</a></header>
+<nav class="nav"><div class="navin"><button class="secondary" onclick="home()">Home</button><button class="secondary" onclick="bookmarks()">My bookmarks</button><button class="secondary" onclick="progress()">My progress</button><button class="secondary" onclick="admin()">Admin</button></div></nav>
+<main class="wrap"><section id="home"><div class="stats"><div class="stat"><strong>3</strong>Departments</div><div class="stat"><strong id="count">12</strong>Starter lessons</div><div class="stat"><strong>Free</strong>Open access</div><div class="stat"><strong>24/7</strong>Self-paced</div></div><section id="courses" style="margin:30px 0"><h2>Choose your learning path</h2><p class="muted">Core learning materials are hosted here. External links are optional further reading.</p><div class="grid"><div class="card" onclick="course('cs')"><div>💻</div><h3>Computer Science</h3><p>Programming, web development, databases and computing fundamentals.</p></div><div class="card" onclick="course('business')"><div>📊</div><h3>Business Administration</h3><p>Management, marketing, entrepreneurship and analytics.</p></div><div class="card" onclick="course('health')"><div>🩺</div><h3>Health Science</h3><p>Public health, nutrition, anatomy and evidence-based practice.</p></div></div></section><h2>Search the academy</h2><input class="search" placeholder="Search HTML, Python, marketing, nutrition…" oninput="search(this.value)"><div id="results" class="grid"></div><section class="panel" style="margin-top:28px"><h2>Our promise</h2><p>Trinity Academy is building its own library of original explanations, examples and exercises. We respect authors and publishers: we do not copy paywalled books or bypass access controls. We create original materials and link to lawful open resources.</p></section></section>
+<section id="course" class="hidden"><button class="secondary" onclick="home()">← All departments</button><h2 id="ctitle" style="margin-top:18px"></h2><p id="cdesc" class="muted"></p><div id="clist" class="grid"></div></section>
+<section id="lesson" class="hidden lesson"><button class="secondary" onclick="course(currentDept)">← Back to lessons</button><div class="panel" style="margin-top:16px"><span class="tag" id="dept"></span><h2 id="ltitle"></h2><div id="lbody" class="lessoncontent"></div><div class="row" style="margin-top:18px"><button onclick="bookmark(currentId)">☆ Bookmark</button><button class="secondary" onclick="complete(currentId)">✓ Mark completed</button></div></div><div class="panel" style="margin-top:15px"><h3>Free further reading</h3><div id="links"></div></div></section>
+<section id="other" class="hidden"><button class="secondary" onclick="home()">← Home</button><div class="panel" id="otherbody" style="margin-top:15px"></div></section>
+<section id="adminview" class="hidden"><button class="secondary" onclick="home()">← Home</button><div class="panel" style="margin-top:15px"><h2>Academy Admin</h2><p class="muted">Sign in with your Supabase administrator account to publish and manage lessons.</p><div id="login"><label>Email<input class="field" id="email" type="email"></label><label>Password<input class="field" id="password" type="password"></label><button onclick="login()">Sign in</button><p id="loginmsg"></p></div><div id="tools" class="hidden"><button class="secondary" onclick="logout()">Sign out</button><h3>Publish a lesson</h3><label>Department<select class="field" id="newdept"><option value="cs">Computer Science</option><option value="business">Business Administration</option><option value="health">Health Science</option></select></label><label>Title<input class="field" id="newtitle"></label><label>Short description<input class="field" id="newdesc"></label><label>Lesson content<textarea class="field" id="newcontent" rows="8"></textarea></label><button onclick="publish()">Publish lesson</button><p id="pubmsg"></p><h3>Published lessons</h3><div id="managed"></div></div><div class="notice"><b>Setup required:</b> Configure Supabase URL and public anon key in index.html, run supabase/schema.sql, then add your user UUID to admin_users. Never put a service-role key in browser code.</div></div></section></main><footer><b>TRINITY ACADEMY</b><br>Learn • Practise • Grow<br><small>Independent educational project. Core materials are designed to be openly accessible.</small></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+const SUPABASE_URL="YOUR_SUPABASE_PROJECT_URL",SUPABASE_ANON_KEY="YOUR_SUPABASE_ANON_KEY";
+const db=window.supabase&&SUPABASE_URL.startsWith("https://")&&SUPABASE_ANON_KEY!=="YOUR_SUPABASE_ANON_KEY"?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
+const departments={cs:{title:"Computer Science",desc:"Build digital skills from the fundamentals.",links:[["MDN Web Docs","https://developer.mozilla.org/"],["freeCodeCamp","https://www.freecodecamp.org/"],["W3Schools","https://www.w3schools.com/"]]},business:{title:"Business Administration",desc:"Understand how organisations create and manage value.",links:[["OpenStax Business","https://openstax.org/subjects/business"],["OpenLearn","https://www.open.edu/openlearn/"],["Investopedia","https://www.investopedia.com/"]]},health:{title:"Health Science",desc:"Explore health, prevention and human wellbeing.",links:[["WHO","https://www.who.int/"],["MedlinePlus","https://medlineplus.gov/"],["OpenStax Anatomy & Physiology","https://openstax.org/details/books/anatomy-and-physiology-2e"]]}};
+let lessons=[
+{id:"html",dept:"cs",title:"HTML: Your First Web Page",desc:"Learn the structure of a webpage.",body:"HTML means HyperText Markup Language. It describes the structure and meaning of web content.\n\nA basic document uses doctype, html, head and body elements. The head contains page information; the body contains visible content.\n\nExample:\n<!doctype html>\n<html lang=\"en\">\n<head><title>My first page</title></head>\n<body><h1>Hello, world!</h1><p>I am learning HTML.</p></body>\n</html>\n\nPractice: Change the heading and paragraph. Add a second paragraph using the p element."},
+{id:"css",dept:"cs",title:"CSS: Style a Web Page",desc:"Use colour, spacing and layout.",body:"CSS means Cascading Style Sheets. It controls how HTML content looks. A CSS rule has a selector and declarations.\n\nExample:\nbody { font-family: Arial, sans-serif; background: #f4f7fb; }\nh1 { color: navy; }\n.card { padding: 16px; border-radius: 10px; }\n\nThe selector chooses elements. Each declaration has a property and value. Try changing the colour, font size and padding."},
+{id:"js",dept:"cs",title:"JavaScript: Programming Basics",desc:"Understand variables, conditions and functions.",body:"JavaScript adds behaviour to webpages and is also used on servers.\n\nExample:\nconst learner = \"Amina\";\nconst score = 75;\nif (score >= 50) { console.log(learner + \" passed\"); } else { console.log(\"Try again\"); }\n\nconst declares a variable that cannot be reassigned. An if/else statement selects a path based on a condition. Practice: change the score and predict the output."},
+{id:"python",dept:"cs",title:"Python: First Steps",desc:"Start programming with readable Python.",body:"Python is used in automation, data analysis, AI and web development.\n\nExample:\nname = \"Garang\"\nscore = 82\nprint(f\"Welcome, {name}!\")\nif score >= 50:\n    print(\"Passed\")\nelse:\n    print(\"Keep practising\")\n\nPython uses indentation to group statements. Try changing the name and score. Next explore lists, loops and functions."},
+{id:"database",dept:"cs",title:"Database Fundamentals",desc:"Learn tables, records and SQL.",body:"A database stores organised information. Relational databases store data in tables made of rows and columns. A primary key identifies each row.\n\nExample SQL:\nCREATE TABLE students (id INTEGER PRIMARY KEY, name TEXT, programme TEXT);\nINSERT INTO students (id, name, programme) VALUES (1, 'Amina', 'Computer Science');\nSELECT name, programme FROM students;\n\nPractice: Write a SELECT query that returns all columns from students."},
+{id:"management",dept:"business",title:"Principles of Management",desc:"Planning, organising, leading and controlling.",body:"Management coordinates people and resources to achieve organisational goals. Four common functions are planning, organising, leading and controlling.\n\nPlanning sets objectives. Organising allocates tasks and resources. Leading motivates people. Controlling measures results and corrects gaps.\n\nPractice: Imagine managing a community library. Give one example of each function."},
+{id:"marketing",dept:"business",title:"Introduction to Marketing",desc:"Understand customers, value and the marketing mix.",body:"Marketing identifies customer needs and creates, communicates and delivers value. A classic framework is the 4 Ps: product, price, place and promotion.\n\nProduct is what is offered. Price is what customers exchange. Place is how it reaches them. Promotion communicates its value.\n\nPractice: Apply the 4 Ps to a small local bakery."},
+{id:"entrepreneur",dept:"business",title:"Entrepreneurship Basics",desc:"Turn a problem into a testable business idea.",body:"Entrepreneurship involves identifying an opportunity, testing assumptions and organising resources to create value. Start with a real customer problem.\n\nDescribe the problem, identify who experiences it, interview potential customers, create a small prototype, gather feedback and improve.\n\nPractice: Write a one-sentence problem statement for a service in your community."},
+{id:"analytics",dept:"business",title:"Introduction to Business Analytics",desc:"Use data to support better decisions.",body:"Business analytics turns data into useful insight. A simple workflow is: define a question, collect relevant data, clean it, explore patterns, communicate findings and make a decision.\n\nA shop can group monthly sales by product, calculate totals and compare trends.\n\nPractice: What three columns would you collect to understand daily shop sales?"},
+{id:"publichealth",dept:"health",title:"Introduction to Public Health",desc:"Understand prevention and population health.",body:"Public health protects and improves community health through prevention, health promotion, surveillance and organised action. It considers social, environmental and economic factors.\n\nPrimary prevention aims to prevent illness. Secondary prevention detects disease early. Tertiary prevention reduces complications.\n\nPractice: Classify vaccination, screening and rehabilitation by prevention level."},
+{id:"nutrition",dept:"health",title:"Nutrition Fundamentals",desc:"Learn the role of nutrients and balanced diets.",body:"The body needs macronutrients — carbohydrates, proteins and fats — plus micronutrients such as vitamins and minerals. Water is essential.\n\nA balanced diet includes variety, appropriate portions and safe food handling. Nutritional needs differ by age, health status and activity.\n\nPractice: Name one food source for protein, vitamin A and iron."},
+{id:"anatomy",dept:"health",title:"Human Body: An Introduction",desc:"Explore organs and body systems.",body:"The human body is organised into cells, tissues, organs and organ systems. The cardiovascular system circulates blood; the respiratory system exchanges oxygen and carbon dioxide; the digestive system processes food.\n\nOrgans work together rather than independently.\n\nPractice: Describe how the respiratory and cardiovascular systems work together to deliver oxygen."}
+];
+let currentDept="cs",currentId=null;
+function hide(){["home","course","lesson","other","adminview"].forEach(x=>document.getElementById(x).classList.add("hidden"))}function home(){hide();document.getElementById("home").classList.remove("hidden")}
+function course(d){currentDept=d;hide();document.getElementById("course").classList.remove("hidden");document.getElementById("ctitle").textContent=departments[d].title;document.getElementById("cdesc").textContent=departments[d].desc;const el=document.getElementById("clist");el.innerHTML="";lessons.filter(x=>x.dept===d).forEach(x=>{const c=document.createElement("div");c.className="card";const h=document.createElement("h3"),p=document.createElement("p");h.textContent=x.title;p.textContent=x.desc;c.append(h,p);c.onclick=()=>openLesson(x.id);el.append(c)})}
+function openLesson(id){const x=lessons.find(y=>y.id===id);if(!x)return;currentId=id;currentDept=x.dept;hide();document.getElementById("lesson").classList.remove("hidden");document.getElementById("dept").textContent=departments[x.dept].title;document.getElementById("ltitle").textContent=x.title;document.getElementById("lbody").textContent=x.body;const el=document.getElementById("links");el.innerHTML="";departments[x.dept].links.forEach(([n,u])=>{const a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener noreferrer";a.textContent=n+" ↗";a.style.marginRight="15px";el.append(a)})}
+function search(q){const el=document.getElementById("results");el.innerHTML="";if(!q.trim())return;lessons.filter(x=>(x.title+" "+x.desc+" "+x.body).toLowerCase().includes(q.toLowerCase())).forEach(x=>{const c=document.createElement("div");c.className="card";c.textContent=x.title+" — "+x.desc;c.onclick=()=>openLesson(x.id);el.append(c)})}
+function get(k){try{return JSON.parse(localStorage.getItem("ta_"+k))||[]}catch{return []}}function put(k,v){localStorage.setItem("ta_"+k,JSON.stringify(v))}
+function bookmark(id){let a=get("bookmarks");a=a.includes(id)?a.filter(x=>x!==id):[...a,id];put("bookmarks",a);alert("Bookmark list updated.")}
+function complete(id){let a=get("done");if(!a.includes(id))a.push(id);put("done",a);alert("Lesson completion saved on this device.")}
+function bookmarks(){hide();document.getElementById("other").classList.remove("hidden");const el=document.getElementById("otherbody");el.innerHTML="<h2>My bookmarks</h2>";get("bookmarks").forEach(id=>{const x=lessons.find(y=>y.id===id);if(x){const b=document.createElement("p"),a=document.createElement("a");a.href="#";a.textContent=x.title;a.onclick=()=>openLesson(id);b.append(a);el.append(b)}});if(!el.querySelector("p"))el.innerHTML+="No bookmarks yet."}
+function progress(){hide();document.getElementById("other").classList.remove("hidden");const n=get("done").length;document.getElementById("otherbody").innerHTML="<h2>My progress</h2><p>"+n+" of "+lessons.length+" starter lessons completed on this device.</p><progress max='"+lessons.length+"' value='"+n+"'></progress>"}
+async function admin(){hide();document.getElementById("adminview").classList.remove("hidden");if(!db){document.getElementById("loginmsg").textContent="Supabase not configured yet. Follow the setup guide in README.";return}const {data:{session}}=await db.auth.getSession();document.getElementById("login").classList.toggle("hidden",!!session);document.getElementById("tools").classList.toggle("hidden",!session);if(session)loadAdmin()}
+async function login(){const {error}=await db.auth.signInWithPassword({email:document.getElementById("email").value,password:document.getElementById("password").value});document.getElementById("loginmsg").textContent=error?error.message:"Signed in.";if(!error)admin()}
+async function logout(){await db.auth.signOut();admin()}
+async function loadAdmin(){const {data,error}=await db.from("lessons").select("*").order("created_at",{ascending:false});const el=document.getElementById("managed");el.innerHTML="";if(error){el.textContent=error.message;return}data.forEach(x=>{const d=document.createElement("div");d.className="resource";const s=document.createElement("span");s.textContent=x.title+" ("+x.department+") ";const b=document.createElement("button");b.className="danger";b.textContent="Delete";b.onclick=()=>removeLesson(x.id);d.append(s,b);el.append(d)})}
+async function publish(){const row={department:document.getElementById("newdept").value,title:document.getElementById("newtitle").value.trim(),description:document.getElementById("newdesc").value.trim(),content:document.getElementById("newcontent").value.trim()};if(!row.title||!row.content){document.getElementById("pubmsg").textContent="Title and lesson content are required.";return}const {error}=await db.from("lessons").insert(row);document.getElementById("pubmsg").textContent=error?error.message:"Lesson published.";if(!error)loadAdmin()}
+async function removeLesson(id){if(!confirm("Delete this lesson?"))return;const {error}=await db.from("lessons").delete().eq("id",id);if(error)alert(error.message);else loadAdmin()}
+</script></body></html>
