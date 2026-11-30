@@ -1,23 +1,30 @@
+# Trinity Academy
+An independent free learning portal for Computer Science, Business Administration and Health Science.
 
-# Trinity Academy 
+## Included
+- Responsive learning portal and three department pathways.
+- Twelve original starter lessons with explanations and examples.
+- Search, bookmarks and device-local learning progress.
+- Optional further-reading links to reputable open learning resources.
+- Supabase-backed administrator login and lesson publishing/deletion.
+- Database Row Level Security: public read access; writes restricted to manually approved admin accounts.
 
-Trinity academy is an educational website/app designed to support students by providing organized learning resources, academic materials, and trusted reading links across multiple fields of study, including Computer Science, Business Administration, and Health Science.
+## Publish with GitHub Pages
+In repository Settings → Pages, choose Deploy from a branch, select main and /root. The expected site URL is https://garango123.github.io/Trinity-Academy-/.
 
-The platform brings together valuable educational resources from different trusted sources, helping students easily access study materials, improve their knowledge, and enhance their academic journey. Trinity College aims to create a simple, accessible, and student-friendly learning environment where learners can discover useful resources, explore new topics, and continue developing their skills.
+## Configure the Admin dashboard
+1. Create a Supabase project.
+2. Run supabase/schema.sql in Supabase SQL Editor.
+3. In Supabase Authentication → Users, create your own email/password account.
+4. Copy your user UUID and run this SQL, replacing the example UUID:
+   insert into public.admin_users (user_id) values ('YOUR-AUTH-USER-UUID');
+5. In index.html replace YOUR_SUPABASE_PROJECT_URL and YOUR_SUPABASE_ANON_KEY with the Project URL and public anon/publishable key from Supabase.
+6. Commit the changes and use the Admin button to sign in and publish/delete lessons.
 
-## Features
-- 📚 Organized learning resources for different academic fields
-- 🔗 Curated reading links from trusted educational sources
-- 💻 Computer Science learning materials
-- 📊 Business Administration resources
-- 🏥 Health Science study resources
-- 🎓 Student-friendly interface for easy access to knowledge
+IMPORTANT: Never place a Supabase service-role or secret key in frontend code. Only use the public anon/publishable key with Row Level Security enabled.
 
-## Purpose
-Trinity College was created to make quality educational resources more accessible to students and support continuous learning through digital technology.
-
-
-
-[![Global Ranking](https://stardev.io/developers/garango123/badge/languages/global.svg)](https://stardev.io/developers/garango123)
-
-[![Country Ranking](https://stardev.io/developers/garango123/badge/languages/country.svg)](https://stardev.io/developers/garango123)
+## Limitations and content policy
+- Starter lessons are built into the website and do not require learner accounts or external services.
+- Bookmarks and progress currently remain in the learner's browser/device; they do not sync between devices.
+- The Admin dashboard is not operational until Supabase is configured as above.
+- External sites may change availability or impose sign-in restrictions. Trinity cannot bypass those controls. Create original learning content and use openly licensed or public educational resources; do not reproduce copyrighted/paywalled books without permission.
