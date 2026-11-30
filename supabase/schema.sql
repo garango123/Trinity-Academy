@@ -168,7 +168,7 @@ create policy "Admin manages old admin list" on public.admin_users for select to
 -- Automatically record course completion when every lesson is completed and at least one quiz is passed.
 create or replace function public.check_trinity_course_completion()
 returns trigger language plpgsql security definer set search_path=public
-as $$
+as $function$
 declare target_user uuid; target_course bigint; lesson_total integer; lesson_done integer; has_passed boolean;
 begin
  if tg_table_name='lesson_progress' then
@@ -187,7 +187,8 @@ begin
    insert into public.course_completions(user_id,course_id) values(target_user,target_course) on conflict(user_id,course_id) do nothing;
  end if;
  return new;
-end; $$;
+end
+$function$;
 drop trigger if exists trinity_progress_completion on public.lesson_progress;
 create trigger trinity_progress_completion after insert or update on public.lesson_progress for each row execute procedure public.check_trinity_course_completion();
 drop trigger if exists trinity_quiz_completion on public.quiz_attempts;
