@@ -82,7 +82,7 @@ create trigger trinity_auth_user_created after insert on auth.users for each row
 -- Prevent users from promoting themselves. Admins may assign roles.
 create or replace function public.protect_trinity_role()
 returns trigger language plpgsql security definer set search_path=public
-as $$ begin if new.role is distinct from old.role and not public.is_trinity_admin() then raise exception 'Only the CEO/Admin can change account roles'; end if; return new; end; $$;
+as $ begin if new.role is distinct from old.role and auth.uid() is not null and not public.is_trinity_admin() then raise exception 'Only the CEO/Admin can change account roles'; end if; return new; end; $;
 drop trigger if exists trinity_role_guard on public.profiles;
 create trigger trinity_role_guard before update on public.profiles for each row execute procedure public.protect_trinity_role();
 alter table public.admin_users enable row level security;
@@ -125,3 +125,31 @@ create policy "Admin manages old admin list" on public.admin_users for select to
 -- IMPORTANT: After running this script, promote your own profile to admin using:
 -- update public.profiles set role='admin' where id='YOUR-SUPABASE-AUTH-USER-UUID';
 -- Keep the Supabase service-role key secret; use only the anon/publishable key in website code.
+
+-- Automatically record course completion when every lesson is completed and at least one quiz is passed.
+create or replace function public.check_trinity_course_completion()
+returns trigger language plpgsql security definer set search_path=public
+as $$
+declare target_user uuid; target_course bigint; lesson_total integer; lesson_done integer; has_passed boolean;
+begin
+ if tg_table_name='lesson_progress' then
+   target_user := new.user_id;
+   select course_id into target_course from public.course_lessons where id=new.lesson_id;
+ elsif tg_table_name='quiz_attempts' then
+   target_user := new.user_id;
+   select course_id into target_course from public.quizzes where id=new.quiz_id;
+ else return new;
+ end if;
+ if target_course is null then return new; end if;
+ select count(*) into lesson_total from public.course_lessons where course_id=target_course and published=true;
+ select count(*) into lesson_done from public.lesson_progress lp join public.course_lessons cl on cl.id=lp.lesson_id where lp.user_id=target_user and cl.course_id=target_course and cl.published=true and lp.completed=true;
+ select exists(select 1 from public.quiz_attempts qa join public.quizzes q on q.id=qa.quiz_id where qa.user_id=target_user and q.course_id=target_course and qa.passed=true) into has_passed;
+ if lesson_total>0 and lesson_done>=lesson_total and has_passed then
+   insert into public.course_completions(user_id,course_id) values(target_user,target_course) on conflict(user_id,course_id) do nothing;
+ end if;
+ return new;
+end; $$;
+drop trigger if exists trinity_progress_completion on public.lesson_progress;
+create trigger trinity_progress_completion after insert or update on public.lesson_progress for each row execute procedure public.check_trinity_course_completion();
+drop trigger if exists trinity_quiz_completion on public.quiz_attempts;
+create trigger trinity_quiz_completion after insert on public.quiz_attempts for each row execute procedure public.check_trinity_course_completion();
