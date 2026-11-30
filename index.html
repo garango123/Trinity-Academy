@@ -44,4 +44,4 @@ async function removeLesson(id){if(!confirm("Delete this lesson?"))return;const 
 // Load administrator-published lessons for every visitor. Built-in lessons remain available if the database is offline.
 async function loadPublicLessons(){if(!db)return;const {data,error}=await db.from("lessons").select("id,department,title,description,content");if(error){console.warn("Could not load cloud lessons:",error.message);return}const remote=(data||[]).map(x=>({id:"cloud-"+x.id,dept:x.department,title:x.title,desc:x.description||"",body:x.content}));lessons=lessons.filter(x=>!String(x.id).startsWith("cloud-")).concat(remote);document.getElementById("count").textContent=lessons.length}
 loadPublicLessons();
-</script><script src="platform.js"></script></body></html>
+</script><script src="platform.js?v=20261130-2"></script></body></html>
