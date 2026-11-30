@@ -21,7 +21,7 @@ The website is a static GitHub Pages site. Accounts, synced progress, course pub
 2. Open **SQL Editor** and run the complete contents of `supabase/schema.sql`.
 3. In **Authentication → Users**, create/register your own account. Confirm the email if confirmation is enabled.
 4. Copy your Auth user UUID.
-5. In SQL Editor, promote your account to the platform administrator:
+5. In SQL Editor, promote your account to the platform administrator (this updates `profiles.role`; do not add yourself to the legacy `admin_users` table):
    ```sql
    update public.profiles
    set role = 'admin'
@@ -44,3 +44,11 @@ The website is a static GitHub Pages site. Accounts, synced progress, course pub
 This is an initial platform foundation, not yet a production-grade clone of W3Schools or GeeksforGeeks. The practice area saves learner responses but does not execute arbitrary code. Quiz answer keys are currently readable by the browser, so do not use it for high-stakes examinations until server-side grading and exam controls are implemented. Certificate printing is a printable certificate view, not a cryptographically verified credential. Add course lessons and quality original notes before public launch. Test all account roles and policies with separate student, instructor and admin accounts.
 
 External resources are optional further reading. Trinity Academy does not copy copyrighted books or bypass paid access controls.
+
+
+## Troubleshooting the Supabase SQL setup
+- Confirm you are using the separate Supabase project created for Trinity Academy.
+- Copy the complete, latest `supabase/schema.sql` file from the repository (not a partial selection).
+- Paste it into a fresh SQL Editor query and run the complete script.
+- If Supabase reports an error, copy the complete error text and line number. Do not keep rerunning an older copied query.
+- The script creates the legacy `lessons` and `admin_users` tables if they are absent, and it only resets policies on Trinity Academy tables.
