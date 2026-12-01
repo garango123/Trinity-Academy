@@ -13,6 +13,8 @@ An independent learning platform for Computer Science, Business Administration a
 - Instructor/contributor course-submission area.
 - CEO/Admin dashboard for course approval, role assignment, quiz and notes publishing, and platform metrics.
 - Original starter lessons remain available in the main academy.
+- Each of the 12 starter topics now has a topic-specific instructor-video discovery link that opens YouTube results for instructor explanations and demonstrations.
+- Each starter topic includes a practical question bank, randomized quiz attempts, instant scoring and explanations, and unlimited retries. Quiz history is saved locally on the learner's device.
 
 ## Required setup — Supabase
 The website is a static GitHub Pages site. Accounts, synced progress, course publishing, quizzes, notes and admin functions require a Supabase project dedicated to Trinity Academy.
@@ -41,7 +43,7 @@ The website is a static GitHub Pages site. Accounts, synced progress, course pub
 - Course lesson records can be added from Supabase Table Editor in `course_lessons`; set `published = true` and choose a course ID and position.
 
 ## Important limitations / next development phase
-This is an initial platform foundation, not yet a production-grade clone of W3Schools or GeeksforGeeks. The practice area saves learner responses but does not execute arbitrary code. Quiz answer keys are currently readable by the browser, so do not use it for high-stakes examinations until server-side grading and exam controls are implemented. Certificate printing is a printable certificate view, not a cryptographically verified credential. Add course lessons and quality original notes before public launch. Test all account roles and policies with separate student, instructor and admin accounts.
+This is an initial platform foundation, not yet a production-grade clone of W3Schools or GeeksforGeeks. The practice area saves learner responses but does not execute arbitrary code. Quiz answer keys are currently readable by the browser, so do not use it for high-stakes examinations until server-side grading and exam controls are implemented. Certificate printing is a printable certificate view, not a cryptographically verified credential. Add more course lessons, expand the question banks, and publish/curate direct instructor video URLs before public launch. The starter quiz lab currently contains three practical questions per built-in topic and randomizes each attempt; unlimited attempts do not mean an infinite question bank. Topic video buttons open YouTube search results rather than embedding a preselected video, so learners can choose an appropriate instructor video. Test all account roles and policies with separate student, instructor and admin accounts.
 
 External resources are optional further reading. Trinity Academy does not copy copyrighted books or bypass paid access controls.
 
