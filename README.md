@@ -1,4 +1,4 @@
-# Trinity College 
+# Trinity Academy 
 An independent learning platform for Computer Science, Business Administration and Health Science.
 
 ## Current platform features
